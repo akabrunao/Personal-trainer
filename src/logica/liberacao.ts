@@ -1,4 +1,6 @@
 import { INTERVALO_DESBLOQUEIO_DIAS, MIN_TREINOS_PARA_DESBLOQUEAR, filaDesbloqueio } from '../data/desbloqueio'
+import type { Articulacao } from '../data/tipos'
+import { compativel } from './ficha'
 import type { Sessao } from './sessao'
 
 export interface Desbloqueado {
@@ -17,8 +19,15 @@ export const dia = (ms: number) => {
 export const contaComoTreino = (s: Sessao) =>
   s.fim !== undefined && s.series.length * 2 >= s.itens.reduce((n, i) => n + i.series, 0)
 
-export function estadoDaLiberacao(sessoes: Sessao[], desbloqueados: Desbloqueado[], agora: number) {
-  const proximo = filaDesbloqueio.find((d) => !desbloqueados.some((x) => x.exercicioId === d.exercicioId))?.exercicioId
+export function estadoDaLiberacao(
+  sessoes: Sessao[],
+  desbloqueados: Desbloqueado[],
+  agora: number,
+  restricoes: Articulacao[] = [],
+) {
+  const proximo = filaDesbloqueio.find(
+    (d) => !desbloqueados.some((x) => x.exercicioId === d.exercicioId) && compativel(d.exercicioId, restricoes),
+  )?.exercicioId
   const validos = sessoes.filter(contaComoTreino)
   const marco = desbloqueados.length
     ? Math.max(...desbloqueados.map((d) => d.em))

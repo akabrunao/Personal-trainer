@@ -1,5 +1,7 @@
 import { MAX_ESCUDOS } from '../data/jogo'
+import type { Articulacao } from '../data/tipos'
 import type { Jogo } from '../logica/jogo'
+import { CopiaDeSeguranca, Instalar, Limitacoes } from '../ui/Ajustes'
 import { Titulo } from '../ui/componentes'
 import { Nivel } from '../ui/Nivel'
 
@@ -10,7 +12,7 @@ const borda: Record<string, string> = {
   verde: 'border-verde',
 }
 
-export function Perfil({ jogo }: { jogo: Jogo }) {
+export function Perfil({ jogo, restricoes }: { jogo: Jogo; restricoes: Articulacao[] }) {
   return (
     <>
       <Titulo>Perfil</Titulo>
@@ -53,6 +55,10 @@ export function Perfil({ jogo }: { jogo: Jogo }) {
           ))}
         </ul>
       </section>
+
+      <Instalar />
+      <Limitacoes restricoes={restricoes} />
+      <CopiaDeSeguranca />
     </>
   )
 }

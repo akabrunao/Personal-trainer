@@ -1,7 +1,8 @@
 import { MIN_TREINOS_PARA_DESBLOQUEAR, filaDesbloqueio } from '../data/desbloqueio'
 import { treinos } from '../data/ficha'
 import { nomeDoGrupo } from '../data/grupos'
-import type { Ficha } from '../logica/ficha'
+import type { Articulacao } from '../data/tipos'
+import { compativel, type Ficha } from '../logica/ficha'
 import { estadoDaLiberacao, type Desbloqueado } from '../logica/liberacao'
 import { exercicio, type Sessao } from '../logica/sessao'
 import { Titulo } from '../ui/componentes'
@@ -12,12 +13,13 @@ interface Props {
   ficha: Ficha
   sessoes: Sessao[]
   desbloqueios: Desbloqueado[]
+  restricoes: Articulacao[]
 }
 
-export function Biblioteca({ ficha, sessoes, desbloqueios }: Props) {
+export function Biblioteca({ ficha, sessoes, desbloqueios, restricoes }: Props) {
   const liberados = [...conhecidos, ...desbloqueios.map((d) => d.exercicioId)]
   const naFicha = new Set(Object.values(ficha).flatMap((t) => t.itens.map((i) => i.exercicioId)))
-  const { proximo, diasRestantes, treinosFeitos } = estadoDaLiberacao(sessoes, desbloqueios, Date.now())
+  const { proximo, diasRestantes, treinosFeitos } = estadoDaLiberacao(sessoes, desbloqueios, Date.now(), restricoes)
   const bloqueados = filaDesbloqueio.filter((d) => !liberados.includes(d.exercicioId))
   const feitos = Math.min(treinosFeitos, MIN_TREINOS_PARA_DESBLOQUEAR)
 
@@ -50,7 +52,7 @@ export function Biblioteca({ ficha, sessoes, desbloqueios }: Props) {
               <a href={`#exercicio/${id}`} className="flex min-h-14 items-center justify-between gap-3">
                 <span className="font-medium">{exercicio(id).nome}</span>
                 <span className="text-right text-sm text-apagado">
-                  {naFicha.has(id) ? nomeDoGrupo[exercicio(id).grupo] : 'Fora da ficha'}
+                  {!compativel(id, restricoes) ? 'Pausado por dor' : naFicha.has(id) ? nomeDoGrupo[exercicio(id).grupo] : 'Fora da ficha'}
                 </span>
               </a>
             </li>
@@ -65,7 +67,7 @@ export function Biblioteca({ ficha, sessoes, desbloqueios }: Props) {
             {bloqueados.map(({ exercicioId }) => (
               <li key={exercicioId} className="flex min-h-14 items-center justify-between gap-3">
                 <span className="font-medium">{exercicio(exercicioId).nome}</span>
-                <span className="text-sm">Bloqueado</span>
+                <span className="text-sm">{compativel(exercicioId, restricoes) ? 'Bloqueado' : 'Pausado por dor'}</span>
               </li>
             ))}
           </ul>

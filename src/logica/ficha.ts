@@ -1,7 +1,7 @@
 import { filaDesbloqueio } from '../data/desbloqueio'
 import { exercicios } from '../data/exercicios'
 import { DURACAO_ALVO_MIN, treinos as fichaInicial } from '../data/ficha'
-import type { IdTreino, Prescricao, Treino } from '../data/tipos'
+import type { Articulacao, IdTreino, Prescricao, Treino } from '../data/tipos'
 
 export type Ficha = Record<IdTreino, Treino>
 
@@ -20,6 +20,9 @@ export const duracaoSeg = (itens: Prescricao[]) =>
   itens.reduce((t, i) => t + i.series * (EXECUCAO_SEG + i.descansoSeg) + TROCA_DE_APARELHO_SEG, AQUECIMENTO_SEG)
 
 const info = (id: string) => exercicios.find((e) => e.id === id)!
+
+export const compativel = (exercicioId: string, restricoes: Articulacao[]) =>
+  !info(exercicioId).articulacoes.some((a) => restricoes.includes(a))
 
 /** O grupo continua treinado na semana mesmo sem este item? */
 function podeSair(ficha: Ficha, treino: IdTreino, exercicioId: string) {
@@ -90,7 +93,7 @@ export function incluir(ficha: Ficha, treino: IdTreino, novo: Prescricao, proteg
  * A ficha não é salva: é recalculada a partir da inicial e dos desbloqueios,
  * na ordem em que aconteceram.
  */
-export function montarFicha(desbloqueados: string[]) {
+export function montarFicha(desbloqueados: string[], restricoes: Articulacao[] = []) {
   let ficha: Ficha = fichaInicial
   const historico: Mudanca[][] = []
   desbloqueados.forEach((id, n) => {
@@ -101,5 +104,7 @@ export function montarFicha(desbloqueados: string[]) {
     ficha = resultado.ficha
     historico.push(resultado.mudancas)
   })
-  return { ficha, historico }
+  // Aplicado no fim: desmarcar a dor devolve a ficha como era.
+  const filtrar = (t: Treino) => ({ ...t, itens: t.itens.filter((i) => compativel(i.exercicioId, restricoes)) })
+  return { ficha: { A: filtrar(ficha.A), B: filtrar(ficha.B) }, historico }
 }

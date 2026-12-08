@@ -3,7 +3,11 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// No GitHub Pages o app fica numa subpasta; o workflow informa qual.
+const base = process.env.BASE_PATH ?? '/'
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     tailwindcss(),
@@ -15,6 +19,7 @@ export default defineConfig({
         name: 'Personal Trainer',
         short_name: 'Treino',
         description: 'Ficha de treino, registro de séries e cronômetro de descanso.',
+        id: base,
         lang: 'pt-BR',
         display: 'standalone',
         orientation: 'portrait',

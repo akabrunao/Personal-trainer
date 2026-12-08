@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
 import { exercicios } from './data/exercicios'
-import { db, liberarSeForHora } from './db'
+import { db, lerRestricoes, liberarSeForHora } from './db'
 import { montarFicha } from './logica/ficha'
 import { calcular } from './logica/jogo'
 import { Biblioteca } from './telas/Biblioteca'
@@ -20,9 +20,13 @@ export function App() {
   const desbloqueios = useLiveQuery(() => db.desbloqueios.orderBy('em').toArray())
   const baus = useLiveQuery(() => db.baus.toArray())
   const medidas = useLiveQuery(() => db.medidas.orderBy('dia').toArray())
+  const restricoes = useLiveQuery(lerRestricoes)
   const [rota, setRota] = useState(location.hash)
   const [reaberto, setReaberto] = useState(0)
-  const { ficha, historico } = useMemo(() => montarFicha(desbloqueios?.map((d) => d.exercicioId) ?? []), [desbloqueios])
+  const { ficha, historico } = useMemo(
+    () => montarFicha(desbloqueios?.map((d) => d.exercicioId) ?? [], restricoes),
+    [desbloqueios, restricoes],
+  )
 
   // O app pode ficar aberto de um dia para o outro: confere de novo ao voltar para ele.
   useEffect(() => {
@@ -36,7 +40,7 @@ export function App() {
 
   useEffect(() => {
     void liberarSeForHora()
-  }, [sessoes, reaberto])
+  }, [sessoes, reaberto, restricoes])
 
   useEffect(() => {
     const aoMudar = () => {
@@ -49,7 +53,7 @@ export function App() {
 
   const aberta = sessoes?.find((s) => !s.fim)
   const ultima = sessoes?.at(-1)
-  if (!sessoes || !desbloqueios || !baus || !medidas) return null
+  if (!sessoes || !desbloqueios || !baus || !medidas || !restricoes) return null
 
   const detalhe = exercicios.find((e) => rota === `#exercicio/${e.id}`)?.id
   const emTreino = aberta && (rota === '#treino' || rota === '#trocar')
@@ -76,11 +80,11 @@ export function App() {
         ) : detalhe ? (
           <Detalhe key={detalhe} id={detalhe} />
         ) : naBiblioteca ? (
-          <Biblioteca ficha={ficha} sessoes={sessoes} desbloqueios={desbloqueios} />
+          <Biblioteca ficha={ficha} sessoes={sessoes} desbloqueios={desbloqueios} restricoes={restricoes} />
         ) : noProgresso ? (
           <Progresso sessoes={sessoes} medidas={medidas} corpo={rota === '#corpo'} />
         ) : noPerfil ? (
-          <Perfil jogo={jogo} />
+          <Perfil jogo={jogo} restricoes={restricoes} />
         ) : (
           <Hoje sessoes={sessoes} ficha={ficha} jogo={jogo} baus={baus} medidas={medidas} />
         )}

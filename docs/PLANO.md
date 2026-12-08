@@ -14,7 +14,7 @@ O PWA é o melhor equilíbrio entre esforço e resultado: dispensa loja de apps,
 | --- | --- | --- |
 | Plataforma | React + Vite + Tailwind, PWA (vite-plugin-pwa) | Instalável na tela inicial; o sinal na academia é bom, então offline não é requisito, só cache básico para abrir rápido |
 | Dados | Locais no celular (IndexedDB via Dexie), com exportar/importar backup em JSON | Sem servidor nem login; Supabase fica para uma melhoria futura, se quiser sincronizar ou ter backup automático |
-| Hospedagem | Vercel ou GitHub Pages | Gratuito, deploy a cada push |
+| Hospedagem | GitHub Pages | Gratuito, deploy a cada push na `main` |
 | Desenvolvimento | Claude Code, uma fase por vez | Ver a seção "Execução no Claude Code" |
 
 ## Skills de design
@@ -61,6 +61,7 @@ O app segue regras simples e previsíveis: começa com exercícios conhecidos, s
 - **Restrições:** campo para registrar dores ou limitações, para que o app nunca recomende exercícios incompatíveis.
 - **Peso e gordura corporal:** o app pede os números da balança de bioimpedância a cada 2 semanas (aba Progresso, "Corpo"). Não valem XP, para a balança não virar jogo.
 - **Vídeos:** preferência por Laércio Refundini e Leandro Twin, com uns 2 minutos; outro canal só quando eles não têm o exercício, e depois de avaliar o conteúdo.
+- **Limitações na prática:** marcadas no Perfil; todo exercício que usa a articulação sai da ficha e do desbloqueio até ser desmarcada.
 - **Opcional (fase avançada):** análise semanal em texto gerada pela API do Claude, por exemplo apontando um exercício estagnado.
 
 ## Telas

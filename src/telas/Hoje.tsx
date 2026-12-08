@@ -121,6 +121,12 @@ export function Hoje({ sessoes, ficha, jogo, baus, medidas }: Props) {
         </div>
       )}
 
+      {itens.length === 0 && (
+        <p className="text-apagado">
+          Nenhum exercício deste treino é compatível com as limitações marcadas no <a href="#perfil" className="underline">Perfil</a>.
+        </p>
+      )}
+
       <ul className="divide-y divide-linha">
         {itens.map((item) => (
           <li key={item.exercicioId} className="flex min-h-12 items-center justify-between gap-3">
@@ -138,7 +144,7 @@ export function Hoje({ sessoes, ficha, jogo, baus, medidas }: Props) {
             {aberta.series.length ? 'Encerrar treino' : 'Cancelar treino'}
           </BotaoDiscreto>
         )}
-        <Botao onClick={comecar} disabled={iniciando && !aberta}>
+        <Botao onClick={comecar} disabled={!aberta && (iniciando || itens.length === 0)}>
           {aberta ? 'Continuar treino' : 'Começar treino'}
         </Botao>
       </div>

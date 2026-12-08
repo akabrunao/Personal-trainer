@@ -17,6 +17,7 @@ import { Descanso } from '../ui/Descanso'
 import { Passo } from '../ui/Passo'
 import { Video } from '../ui/Video'
 import { Confete } from '../ui/Confete'
+import { useTelaAcesa } from '../ui/useTelaAcesa'
 import { Botao, BotaoDiscreto, Titulo, faixa, kg } from '../ui/componentes'
 import { ir } from '../ui/navegacao'
 
@@ -24,6 +25,7 @@ export function Execucao({ sessoes, sessao }: { sessoes: Sessao[]; sessao: Sessa
   // Fica aqui em cima para a comemoração continuar quando o exercício muda.
   const [recorde, setRecorde] = useState<string>()
   const id = atual(sessao)
+  useTelaAcesa()
 
   useEffect(() => {
     if (!recorde) return

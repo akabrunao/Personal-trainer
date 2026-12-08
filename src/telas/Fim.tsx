@@ -1,6 +1,6 @@
 import { medalhasRaras } from '../data/jogo'
 import { abrirBau, alterarSessao } from '../db'
-import { xpDaSessao, type Bau, type Jogo } from '../logica/jogo'
+import { calcular, xpDaSessao, type Bau, type Jogo } from '../logica/jogo'
 import { desfazer, exercicio, seriesDe, type Sessao } from '../logica/sessao'
 import { Botao, BotaoDiscreto, Titulo, kg } from '../ui/componentes'
 import { Confete } from '../ui/Confete'
@@ -33,6 +33,13 @@ export function Fim({ sessao, sessoes, baus, jogo }: Props) {
   const temBau = jogo.comBau.has(sessao.id!)
   const ganho = xpDaSessao(sessoes, baus, sessao.id!, Date.now())
 
+  const antes = calcular(
+    sessoes.filter((s) => s.id !== sessao.id),
+    baus.filter((b) => b.sessaoId !== sessao.id),
+    Date.now(),
+  )
+  const subiu = jogo.nivel > antes.nivel
+
   async function reabrir() {
     await alterarSessao(sessao.id!, desfazer)
     ir('#treino', true)
@@ -40,7 +47,7 @@ export function Fim({ sessao, sessoes, baus, jogo }: Props) {
 
   return (
     <>
-      {(recordes.length > 0 || bau?.tipo === 'lendario') && <Confete key={bau?.tipo ?? 'recorde'} />}
+      {(recordes.length > 0 || subiu || bau?.tipo === 'lendario') && <Confete key={`${jogo.nivel}-${bau?.tipo}`} />}
 
       <header className="text-center">
         <Titulo>{`Treino ${sessao.treinoId} feito`}</Titulo>
@@ -65,6 +72,7 @@ export function Fim({ sessao, sessoes, baus, jogo }: Props) {
         </p>
       </div>
 
+      {subiu && <p className="premio text-center font-titulo text-[28px] font-bold text-amarelo">Subiu para o nível {jogo.nivel}!</p>}
       <Nivel jogo={jogo} />
 
       {temBau &&
