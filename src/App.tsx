@@ -3,8 +3,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { exercicios } from './data/exercicios'
 import { db, liberarSeForHora } from './db'
 import { montarFicha } from './logica/ficha'
+import { calcular } from './logica/jogo'
 import { Biblioteca } from './telas/Biblioteca'
 import { Novidade } from './telas/Novidade'
+import { Perfil } from './telas/Perfil'
 import { Detalhe } from './telas/Detalhe'
 import { Execucao } from './telas/Execucao'
 import { Fim } from './telas/Fim'
@@ -15,6 +17,7 @@ import { NavInferior } from './ui/NavInferior'
 export function App() {
   const sessoes = useLiveQuery(() => db.sessoes.orderBy('inicio').toArray())
   const desbloqueios = useLiveQuery(() => db.desbloqueios.orderBy('em').toArray())
+  const baus = useLiveQuery(() => db.baus.toArray())
   const [rota, setRota] = useState(location.hash)
   const [reaberto, setReaberto] = useState(0)
   const { ficha, historico } = useMemo(() => montarFicha(desbloqueios?.map((d) => d.exercicioId) ?? []), [desbloqueios])
@@ -25,6 +28,9 @@ export function App() {
     document.addEventListener('visibilitychange', aoVoltar)
     return () => document.removeEventListener('visibilitychange', aoVoltar)
   }, [])
+
+  // `reaberto` entra para a semana virar com o app aberto.
+  const jogo = useMemo(() => calcular(sessoes ?? [], baus ?? [], Date.now()), [sessoes, baus, reaberto])
 
   useEffect(() => {
     void liberarSeForHora()
@@ -41,14 +47,15 @@ export function App() {
 
   const aberta = sessoes?.find((s) => !s.fim)
   const ultima = sessoes?.at(-1)
-  if (!sessoes || !desbloqueios) return null
+  if (!sessoes || !desbloqueios || !baus) return null
 
   const detalhe = exercicios.find((e) => rota === `#exercicio/${e.id}`)?.id
   const emTreino = aberta && (rota === '#treino' || rota === '#trocar')
   const noResumo = rota === '#fim' && ultima?.fim
   const naBiblioteca = rota === '#biblioteca' || detalhe !== undefined
   const indiceNovo = desbloqueios.findIndex((d) => !d.visto)
-  const novidade = !emTreino && !noResumo && !naBiblioteca && indiceNovo >= 0
+  const noPerfil = rota === '#perfil'
+  const novidade = !emTreino && !noResumo && !naBiblioteca && !noPerfil && indiceNovo >= 0
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col">
@@ -58,18 +65,20 @@ export function App() {
         ) : aberta && rota === '#trocar' ? (
           <TrocarOrdem sessao={aberta} />
         ) : noResumo ? (
-          <Fim sessao={ultima} />
+          <Fim sessao={ultima} sessoes={sessoes} baus={baus} jogo={jogo} />
         ) : novidade ? (
           <Novidade id={desbloqueios[indiceNovo].exercicioId} mudancas={historico[indiceNovo]} />
         ) : detalhe ? (
           <Detalhe key={detalhe} id={detalhe} />
         ) : naBiblioteca ? (
           <Biblioteca ficha={ficha} sessoes={sessoes} desbloqueios={desbloqueios} />
+        ) : noPerfil ? (
+          <Perfil jogo={jogo} />
         ) : (
-          <Hoje sessoes={sessoes} ficha={ficha} />
+          <Hoje sessoes={sessoes} ficha={ficha} jogo={jogo} baus={baus} />
         )}
       </main>
-      {!emTreino && !noResumo && !novidade && <NavInferior ativa={naBiblioteca ? '#biblioteca' : ''} />}
+      {!emTreino && !noResumo && !novidade && <NavInferior ativa={naBiblioteca ? '#biblioteca' : noPerfil ? '#perfil' : ''} />}
     </div>
   )
 }

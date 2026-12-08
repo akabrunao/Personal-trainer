@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { treinos } from './data/ficha'
+import { calcular, sortearBau, type Bau } from './logica/jogo'
 import { estadoDaLiberacao, type Desbloqueado } from './logica/liberacao'
 import type { Sessao } from './logica/sessao'
 
@@ -12,6 +13,7 @@ export const db = new Dexie('personal-trainer') as Dexie & {
   sessoes: EntityTable<Sessao, 'id'>
   videos: EntityTable<VideoEscolhido, 'exercicioId'>
   desbloqueios: EntityTable<Desbloqueado, 'exercicioId'>
+  baus: EntityTable<Bau, 'sessaoId'>
 }
 
 db.version(1).stores({ sessoes: '++id, inicio' })
@@ -27,6 +29,16 @@ db.version(3)
         s.itens ??= treinos[s.treinoId].itens
       }),
   )
+
+db.version(4).stores({ baus: 'sessaoId' })
+
+/** Um baú por treino: abrir de novo não sorteia outra recompensa. */
+export const abrirBau = (sessaoId: number) =>
+  db.transaction('rw', db.sessoes, db.baus, async () => {
+    if (await db.baus.get(sessaoId)) return
+    const jogo = calcular(await db.sessoes.toArray(), await db.baus.toArray(), Date.now())
+    if (jogo.comBau.has(sessaoId)) await db.baus.add(sortearBau(sessaoId, jogo))
+  })
 
 /** Confere e libera na mesma transação, para nunca liberar dois de uma vez. */
 export const liberarSeForHora = () =>

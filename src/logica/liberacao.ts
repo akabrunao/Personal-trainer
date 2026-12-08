@@ -8,7 +8,7 @@ export interface Desbloqueado {
 }
 
 /** Número do dia no calendário local, para a hora do treino não atrasar a contagem. */
-const dia = (ms: number) => {
+export const dia = (ms: number) => {
   const d = new Date(ms)
   return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000)
 }

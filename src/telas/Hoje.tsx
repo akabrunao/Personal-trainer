@@ -1,12 +1,23 @@
 import { useState } from 'react'
 import type { IdTreino } from '../data/tipos'
 import { db, encerrarSessao } from '../db'
+import { META_SEMANAL } from '../data/jogo'
 import { duracaoSeg, type Ficha } from '../logica/ficha'
+import type { Bau, Jogo } from '../logica/jogo'
 import { exercicio, novaSessao, proximoTreino, seriesDe, type Sessao } from '../logica/sessao'
+import { Barra } from '../ui/Barra'
 import { Botao, BotaoDiscreto, Titulo, faixa } from '../ui/componentes'
+import { Nivel } from '../ui/Nivel'
 import { ir } from '../ui/navegacao'
 
-export function Hoje({ sessoes, ficha }: { sessoes: Sessao[]; ficha: Ficha }) {
+interface Props {
+  sessoes: Sessao[]
+  ficha: Ficha
+  jogo: Jogo
+  baus: Bau[]
+}
+
+export function Hoje({ sessoes, ficha, jogo, baus }: Props) {
   const aberta = sessoes.find((s) => !s.fim)
   const sugerido = proximoTreino(sessoes.filter((s) => s.fim).length)
   const [escolhido, setEscolhido] = useState<IdTreino>()
@@ -14,6 +25,9 @@ export function Hoje({ sessoes, ficha }: { sessoes: Sessao[]; ficha: Ficha }) {
   const id = aberta?.treinoId ?? escolhido ?? sugerido
   // Um treino em andamento mostra a própria ordem, não a ficha atual.
   const itens = aberta ? aberta.ordem.map((ex) => aberta.itens.find((i) => i.exercicioId === ex)!) : ficha[id].itens
+  const ultima = sessoes.at(-1)
+  const bauFechado = !aberta && ultima && jogo.comBau.has(ultima.id!) && !baus.some((b) => b.sessaoId === ultima.id)
+  const cumpridas = jogo.missoes.filter((m) => m.feito >= m.meta).length
   const data = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
 
   async function comecar() {
@@ -31,6 +45,37 @@ export function Hoje({ sessoes, ficha }: { sessoes: Sessao[]; ficha: Ficha }) {
         <Titulo>{ficha[id].nome.replace(' · ', ', ')}</Titulo>
         <p className="text-sm text-apagado">Cerca de {Math.round(duracaoSeg(itens) / 60)} minutos, com aquecimento</p>
       </header>
+
+      {!aberta && (
+        <section className="rounded-2xl bg-superficie px-4 py-3">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="font-titulo text-xl font-bold">
+              {jogo.treinosNaSemana >= META_SEMANAL ? 'Semana completa!' : `${jogo.treinosNaSemana} de ${META_SEMANAL} treinos`}
+            </h2>
+            <span className="text-sm text-apagado">
+              {jogo.sequencia} {jogo.sequencia === 1 ? 'semana seguida' : 'semanas seguidas'}
+            </span>
+          </div>
+          <Barra feitos={jogo.treinosNaSemana} />
+        </section>
+      )}
+
+      {!aberta && <Nivel jogo={jogo} />}
+
+      {!aberta && (
+        <a href="#perfil" className="-my-3 flex min-h-12 items-center justify-between text-sm">
+          <span className="underline">Missões da semana</span>
+          <span className="text-apagado">
+            {cumpridas} de {jogo.missoes.length} cumpridas
+          </span>
+        </a>
+      )}
+
+      {bauFechado && (
+        <a href="#fim" className="flex min-h-14 items-center justify-center rounded-2xl border-2 border-amarelo font-semibold text-amarelo">
+          Você tem um baú para abrir
+        </a>
+      )}
 
       {!aberta && (
         <div className="grid grid-cols-2 gap-2" role="group" aria-label="Escolher treino">
@@ -60,7 +105,7 @@ export function Hoje({ sessoes, ficha }: { sessoes: Sessao[]; ficha: Ficha }) {
         ))}
       </ul>
 
-      <div className="mt-auto flex flex-col gap-2">
+      <div className="sticky bottom-16 -mb-4 mt-auto flex flex-col gap-2 bg-fundo pt-2 pb-4">
         {aberta && (
           <BotaoDiscreto onClick={() => encerrarSessao(aberta)}>
             {aberta.series.length ? 'Encerrar treino' : 'Cancelar treino'}

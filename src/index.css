@@ -7,6 +7,9 @@
   --color-texto: #f2f5f8;
   --color-apagado: #9aa6b5;
   --color-amarelo: #ffc531;
+  --color-vermelho: #ff5a52;
+  --color-azul: #4c94ff;
+  --color-verde: #35d07f;
   --font-sans: 'Barlow', system-ui, sans-serif;
   --font-titulo: 'Barlow Condensed', 'Barlow', sans-serif;
 }
@@ -25,7 +28,24 @@ button:active { transform: scale(0.98); opacity: 0.85; }
 button:disabled { opacity: 0.4; cursor: default; }
 :focus-visible { outline: 2px solid var(--color-texto); outline-offset: 2px; }
 
+/* Animações longas ficam só nas recompensas. */
+.anilha { animation: entrar 500ms ease-out; }
+.premio { animation: crescer 400ms cubic-bezier(0.2, 1.6, 0.4, 1); }
+.confete i {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation: cair ease-in forwards;
+}
+@keyframes entrar { from { opacity: 0; } }
+@keyframes crescer { from { transform: scale(0.6); opacity: 0; } }
+@keyframes cair { to { transform: translateY(105vh) rotate(540deg); opacity: 0.4; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .anilha, .premio { animation: none; }
+  .confete { display: none; }
   button { transition: none; }
   button:active { transform: none; }
 }

@@ -95,6 +95,13 @@ O que funciona no Duolingo, segundo as análises consultadas:
 
 O XP recompensa consistência e progresso, não volume: séries extras não dão pontos, para a gamificação não incentivar treino excessivo.
 
+Regras implementadas (valores em `src/data/jogo.ts`):
+
+- 5 XP por série, +40 por treino completo e +20 por recorde. Só o maior treino do dia pontua, e nada depois dos 3 treinos da semana.
+- Baú em treino com pelo menos metade das séries: 40% frase (+10 XP), 30% XP em dobro, 15% escudo, 12% medalha rara, 3% lendário.
+- Sequência conta semanas (segunda a domingo) com 3 treinos; um escudo protege uma semana incompleta, com no máximo 2 guardados.
+- Recorde exige pelo menos o mínimo de repetições da faixa.
+
 ## Fases de construção
 
 São 8 fases, de 10 a 13 sessões com o Claude no total. O app passa a ser usado de verdade a partir da fase 2, e o uso na academia orienta as fases seguintes.

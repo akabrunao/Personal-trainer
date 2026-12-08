@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { conteudo } from '../data/conteudo'
 import { alterarSessao } from '../db'
+import { melhores } from '../logica/jogo'
 import {
   atual,
   desfazer,
@@ -15,17 +16,46 @@ import {
 import { Descanso } from '../ui/Descanso'
 import { Passo } from '../ui/Passo'
 import { Video } from '../ui/Video'
+import { Confete } from '../ui/Confete'
 import { Botao, BotaoDiscreto, Titulo, faixa, kg } from '../ui/componentes'
 import { ir } from '../ui/navegacao'
 
 export function Execucao({ sessoes, sessao }: { sessoes: Sessao[]; sessao: Sessao }) {
+  // Fica aqui em cima para a comemoração continuar quando o exercício muda.
+  const [recorde, setRecorde] = useState<string>()
   const id = atual(sessao)
+
+  useEffect(() => {
+    if (!recorde) return
+    const t = setTimeout(() => setRecorde(undefined), 3500)
+    return () => clearTimeout(t)
+  }, [recorde])
+
   if (!id) return null
-  // A chave reinicia carga e repetições quando o exercício muda.
-  return <Exercicio key={id} id={id} sessoes={sessoes} sessao={sessao} />
+  return (
+    <>
+      {recorde && (
+        <>
+          <Confete />
+          <p role="status" className="fixed inset-x-5 top-4 z-30 mx-auto max-w-md rounded-2xl bg-verde p-4 text-center font-titulo text-2xl font-bold text-fundo">
+            {recorde}
+          </p>
+        </>
+      )}
+      {/* A chave reinicia carga e repetições quando o exercício muda. */}
+      <Exercicio key={id} id={id} sessoes={sessoes} sessao={sessao} aoBaterRecorde={setRecorde} />
+    </>
+  )
 }
 
-function Exercicio({ id, sessoes, sessao }: { id: string; sessoes: Sessao[]; sessao: Sessao }) {
+interface Props {
+  id: string
+  sessoes: Sessao[]
+  sessao: Sessao
+  aoBaterRecorde: (texto: string) => void
+}
+
+function Exercicio({ id, sessoes, sessao, aoBaterRecorde }: Props) {
   const inicial = valoresIniciais(sessoes, sessao, id)
   const [valores, setValores] = useState(inicial)
   const [travado, setTravado] = useState(false)
@@ -43,6 +73,11 @@ function Exercicio({ id, sessoes, sessao }: { id: string; sessoes: Sessao[]; ses
 
   async function registrarSerie() {
     setTravado(true)
+    const anteriores = sessoes.filter((s) => s.id !== sessao.id)
+    const marca = melhores([...anteriores, sessao]).get(id) ?? 0
+    if (melhores(anteriores).has(id) && valores.carga > marca && valores.reps >= p.repsMin) {
+      aoBaterRecorde(`Recorde pessoal: ${kg(valores.carga)} kg!`)
+    }
     const nova = await alterarSessao(sessao.id!, (s) =>
       atual(s) === id ? registrar(s, valores.carga, valores.reps, Date.now()) : s,
     )
