@@ -7,6 +7,7 @@ import { calcular } from './logica/jogo'
 import { Biblioteca } from './telas/Biblioteca'
 import { Novidade } from './telas/Novidade'
 import { Perfil } from './telas/Perfil'
+import { Progresso } from './telas/Progresso'
 import { Detalhe } from './telas/Detalhe'
 import { Execucao } from './telas/Execucao'
 import { Fim } from './telas/Fim'
@@ -18,6 +19,7 @@ export function App() {
   const sessoes = useLiveQuery(() => db.sessoes.orderBy('inicio').toArray())
   const desbloqueios = useLiveQuery(() => db.desbloqueios.orderBy('em').toArray())
   const baus = useLiveQuery(() => db.baus.toArray())
+  const medidas = useLiveQuery(() => db.medidas.orderBy('dia').toArray())
   const [rota, setRota] = useState(location.hash)
   const [reaberto, setReaberto] = useState(0)
   const { ficha, historico } = useMemo(() => montarFicha(desbloqueios?.map((d) => d.exercicioId) ?? []), [desbloqueios])
@@ -47,7 +49,7 @@ export function App() {
 
   const aberta = sessoes?.find((s) => !s.fim)
   const ultima = sessoes?.at(-1)
-  if (!sessoes || !desbloqueios || !baus) return null
+  if (!sessoes || !desbloqueios || !baus || !medidas) return null
 
   const detalhe = exercicios.find((e) => rota === `#exercicio/${e.id}`)?.id
   const emTreino = aberta && (rota === '#treino' || rota === '#trocar')
@@ -55,7 +57,10 @@ export function App() {
   const naBiblioteca = rota === '#biblioteca' || detalhe !== undefined
   const indiceNovo = desbloqueios.findIndex((d) => !d.visto)
   const noPerfil = rota === '#perfil'
-  const novidade = !emTreino && !noResumo && !naBiblioteca && !noPerfil && indiceNovo >= 0
+  const noProgresso = rota === '#progresso' || rota === '#corpo'
+  const aba = naBiblioteca ? '#biblioteca' : noProgresso ? '#progresso' : noPerfil ? '#perfil' : ''
+  // O aviso de exercício novo aparece na tela Hoje.
+  const novidade = !emTreino && !noResumo && aba === '' && indiceNovo >= 0
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col">
@@ -72,13 +77,15 @@ export function App() {
           <Detalhe key={detalhe} id={detalhe} />
         ) : naBiblioteca ? (
           <Biblioteca ficha={ficha} sessoes={sessoes} desbloqueios={desbloqueios} />
+        ) : noProgresso ? (
+          <Progresso sessoes={sessoes} medidas={medidas} corpo={rota === '#corpo'} />
         ) : noPerfil ? (
           <Perfil jogo={jogo} />
         ) : (
-          <Hoje sessoes={sessoes} ficha={ficha} jogo={jogo} baus={baus} />
+          <Hoje sessoes={sessoes} ficha={ficha} jogo={jogo} baus={baus} medidas={medidas} />
         )}
       </main>
-      {!emTreino && !noResumo && !novidade && <NavInferior ativa={naBiblioteca ? '#biblioteca' : noPerfil ? '#perfil' : ''} />}
+      {!emTreino && !noResumo && !novidade && <NavInferior ativa={aba} />}
     </div>
   )
 }

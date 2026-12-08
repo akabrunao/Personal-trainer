@@ -1,11 +1,12 @@
 const abas = [
   { rota: '', nome: 'Hoje' },
+  { rota: '#progresso', nome: 'Progresso' },
   { rota: '#biblioteca', nome: 'Biblioteca' },
   { rota: '#perfil', nome: 'Perfil' },
 ]
 
 export const NavInferior = ({ ativa }: { ativa: string }) => (
-  <nav className="sticky bottom-0 z-10 grid grid-cols-3 bg-superficie pb-[env(safe-area-inset-bottom)]">
+  <nav className="sticky bottom-0 z-10 grid grid-cols-4 bg-superficie pb-[env(safe-area-inset-bottom)]">
     {abas.map((a) => (
       <a
         key={a.nome}

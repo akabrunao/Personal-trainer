@@ -4,6 +4,8 @@ import { db, encerrarSessao } from '../db'
 import { META_SEMANAL } from '../data/jogo'
 import { duracaoSeg, type Ficha } from '../logica/ficha'
 import type { Bau, Jogo } from '../logica/jogo'
+import { dia } from '../logica/liberacao'
+import { diasParaMedir, type Medida } from '../logica/medidas'
 import { exercicio, novaSessao, proximoTreino, seriesDe, type Sessao } from '../logica/sessao'
 import { Barra } from '../ui/Barra'
 import { Botao, BotaoDiscreto, Titulo, faixa } from '../ui/componentes'
@@ -15,9 +17,14 @@ interface Props {
   ficha: Ficha
   jogo: Jogo
   baus: Bau[]
+  medidas: Medida[]
 }
 
-export function Hoje({ sessoes, ficha, jogo, baus }: Props) {
+/** "Agora não" vale até o fim do dia. */
+const ADIADO = 'medida-adiada'
+
+export function Hoje({ sessoes, ficha, jogo, baus, medidas }: Props) {
+  const [adiado, setAdiado] = useState(() => localStorage.getItem(ADIADO) === String(dia(Date.now())))
   const aberta = sessoes.find((s) => !s.fim)
   const sugerido = proximoTreino(sessoes.filter((s) => s.fim).length)
   const [escolhido, setEscolhido] = useState<IdTreino>()
@@ -69,6 +76,26 @@ export function Hoje({ sessoes, ficha, jogo, baus }: Props) {
             {cumpridas} de {jogo.missoes.length} cumpridas
           </span>
         </a>
+      )}
+
+      {!aberta && !adiado && diasParaMedir(medidas, Date.now()) === 0 && (
+        <section className="rounded-2xl border-2 border-linha p-4">
+          <h2 className="font-titulo text-xl font-bold">Hora de se pesar</h2>
+          <p className="text-sm text-apagado">Anote o peso e a gordura da balança. Melhor de manhã, em jejum.</p>
+          <div className="mt-3 flex gap-2">
+            <a href="#corpo" className="grid min-h-12 flex-1 place-items-center rounded-2xl bg-texto font-semibold text-fundo">
+              Registrar
+            </a>
+            <BotaoDiscreto
+              onClick={() => {
+                localStorage.setItem(ADIADO, String(dia(Date.now())))
+                setAdiado(true)
+              }}
+            >
+              Agora não
+            </BotaoDiscreto>
+          </div>
+        </section>
       )}
 
       {bauFechado && (

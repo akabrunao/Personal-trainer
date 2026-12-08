@@ -59,6 +59,8 @@ O app segue regras simples e previsíveis: começa com exercícios conhecidos, s
 - **Ficha que se equilibra:** o exercício novo entra no treino e, se passar de 45 minutos (com aquecimento), o app abre espaço nesta ordem: tira um complementar que já é feito no outro treino; reduz de 3 para 2 séries; tira o de menor prioridade cujo músculo continua treinado na semana. O novo e o anterior a ele nunca são mexidos. Quem sai continua na Biblioteca.
 - **O que conta como treino:** encerrado com pelo menos metade das séries.
 - **Restrições:** campo para registrar dores ou limitações, para que o app nunca recomende exercícios incompatíveis.
+- **Peso e gordura corporal:** o app pede os números da balança de bioimpedância a cada 2 semanas (aba Progresso, "Corpo"). Não valem XP, para a balança não virar jogo.
+- **Vídeos:** preferência por Laércio Refundini e Leandro Twin, com uns 2 minutos; outro canal só quando eles não têm o exercício, e depois de avaliar o conteúdo.
 - **Opcional (fase avançada):** análise semanal em texto gerada pela API do Claude, por exemplo apontando um exercício estagnado.
 
 ## Telas

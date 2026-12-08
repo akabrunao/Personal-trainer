@@ -8,11 +8,11 @@ export function Video({ exercicioId, nome }: { exercicioId: string; nome: string
   const proprio = useLiveQuery(async () => (await db.videos.get(exercicioId)) ?? null, [exercicioId])
   const id = proprio?.youtubeId ?? conteudo[exercicioId].video
   if (proprio === undefined) return <div className="aspect-video w-full shrink-0 rounded-2xl bg-superficie" />
-  return <Player key={id} id={id} nome={nome} />
+  return <Player key={id} id={id} nome={nome} inicio={proprio ? 0 : (conteudo[exercicioId].inicio ?? 0)} />
 }
 
 /** Mostra só a miniatura até o toque, para não carregar o player à toa. */
-function Player({ id, nome }: { id: string; nome: string }) {
+function Player({ id, nome, inicio }: { id: string; nome: string; inicio: number }) {
   const [tocando, setTocando] = useState(false)
 
   return (
@@ -21,7 +21,7 @@ function Player({ id, nome }: { id: string; nome: string }) {
         {tocando ? (
           <iframe
             className="absolute inset-0 size-full"
-            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`}
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&start=${inicio}`}
             title={`Vídeo: ${nome}`}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -36,7 +36,7 @@ function Player({ id, nome }: { id: string; nome: string }) {
       </div>
       <a
         className="flex min-h-12 items-center justify-end text-sm text-apagado underline"
-        href={`https://www.youtube.com/watch?v=${id}`}
+        href={`https://www.youtube.com/watch?v=${id}${inicio ? `&t=${inicio}s` : ''}`}
         target="_blank"
         rel="noreferrer"
       >

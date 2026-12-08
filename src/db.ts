@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from 'dexie'
 import { treinos } from './data/ficha'
 import { calcular, sortearBau, type Bau } from './logica/jogo'
 import { estadoDaLiberacao, type Desbloqueado } from './logica/liberacao'
+import type { Medida } from './logica/medidas'
 import type { Sessao } from './logica/sessao'
 
 export interface VideoEscolhido {
@@ -14,6 +15,7 @@ export const db = new Dexie('personal-trainer') as Dexie & {
   videos: EntityTable<VideoEscolhido, 'exercicioId'>
   desbloqueios: EntityTable<Desbloqueado, 'exercicioId'>
   baus: EntityTable<Bau, 'sessaoId'>
+  medidas: EntityTable<Medida, 'dia'>
 }
 
 db.version(1).stores({ sessoes: '++id, inicio' })
@@ -31,6 +33,7 @@ db.version(3)
   )
 
 db.version(4).stores({ baus: 'sessaoId' })
+db.version(5).stores({ medidas: 'dia' })
 
 /** Um baú por treino: abrir de novo não sorteia outra recompensa. */
 export const abrirBau = (sessaoId: number) =>

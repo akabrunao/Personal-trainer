@@ -1,6 +1,8 @@
 export interface Conteudo {
-  /** ID no YouTube. Só canais Laércio Refundini e Leandro Twin, de preferência com uns 2 minutos. Dá para trocar pelo app, na Biblioteca. */
+  /** ID no YouTube. Preferência: Laércio Refundini e Leandro Twin, uns 2 minutos. Outro canal só quando eles não têm o exercício. Dá para trocar pelo app, na Biblioteca. */
   video: string
+  /** Segundo em que começa o trecho deste exercício, em vídeos com várias variações. */
+  inicio?: number
   dicas: string[]
 }
 
@@ -43,6 +45,7 @@ export const conteudo: Record<string, Conteudo> = {
   },
   'rosca-direta-halteres': {
     video: 'Q8TqfD8E7BU',
+    inicio: 77,
     dicas: ["Cotovelos parados ao lado do corpo.", "Não balance o tronco.", "Punhos firmes.", "Desça até quase esticar os braços."],
   },
   'triceps-polia': {
@@ -55,6 +58,7 @@ export const conteudo: Record<string, Conteudo> = {
   },
   'desenvolvimento-maquina': {
     video: 'EuQAfhXBEvs',
+    inicio: 88,
     dicas: ["Ajuste o banco: pegas na altura dos ombros.", "Lombar encostada.", "Empurre sem travar os cotovelos.", "Desça com controle."],
   },
   'panturrilha-em-pe': {
@@ -62,7 +66,7 @@ export const conteudo: Record<string, Conteudo> = {
     dicas: ["Ponta dos pés na plataforma.", "Desça o calcanhar até alongar.", "Suba o máximo e segure um instante.", "Não quique."],
   },
   'abdominal-maquina': {
-    video: '7YxVRiATugo',
+    video: '6OLytvURnM0',
     dicas: ["Enrole o tronco, aproximando costelas e quadril.", "Não puxe com os braços.", "Solte o ar ao descer.", "Volte devagar."],
   },
   'supino-inclinado-halteres': {
@@ -74,7 +78,7 @@ export const conteudo: Record<string, Conteudo> = {
     dicas: ["Apoie joelho e mão no banco.", "Coluna reta.", "Puxe o halter em direção ao quadril.", "Não gire o tronco."],
   },
   'agachamento-goblet': {
-    video: 'syfDrU220FU',
+    video: 'ge1vdJRP0UA',
     dicas: ["Segure o halter junto ao peito.", "Calcanhares no chão.", "Joelhos na direção dos pés.", "Desça até onde a coluna ficar reta."],
   },
   'stiff-halteres': {
