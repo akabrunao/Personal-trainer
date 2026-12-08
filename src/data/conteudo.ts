@@ -1,5 +1,5 @@
 export interface Conteudo {
-  /** ID do vídeo no YouTube. Dá para trocar pelo app, na Biblioteca. */
+  /** ID no YouTube. Só canais Laércio Refundini e Leandro Twin, de preferência com uns 2 minutos. Dá para trocar pelo app, na Biblioteca. */
   video: string
   dicas: string[]
 }
@@ -10,11 +10,11 @@ export const conteudo: Record<string, Conteudo> = {
     dicas: ["Ajuste o banco para as pegas na linha do peito.", "Escápulas para trás, encostadas no apoio.", "Empurre sem travar os cotovelos.", "Volte devagar."],
   },
   'puxada-alta': {
-    video: 'mPmfwbc_svw',
+    video: 'Hu3TbPgEGDo',
     dicas: ["Peito aberto, tronco levemente inclinado.", "Puxe com os cotovelos, em direção às costelas.", "A barra desce pela frente, até perto do queixo.", "Suba controlando."],
   },
   'remada': {
-    video: 'f8AVh4VBbos',
+    video: 'QyvIEdEHzHc',
     dicas: ["Coluna reta do começo ao fim.", "Cotovelos próximos ao corpo.", "Junte as escápulas no final.", "Não balance o tronco."],
   },
   'elevacao-lateral': {
@@ -22,7 +22,7 @@ export const conteudo: Record<string, Conteudo> = {
     dicas: ["Cotovelos levemente dobrados.", "Suba até a altura dos ombros.", "Não encolha os ombros.", "Use um peso que não exija impulso."],
   },
   'leg-press': {
-    video: 'waAxlYvtCcI',
+    video: 'FeZ8D00iK5E',
     dicas: ["Pés na largura dos ombros.", "Lombar sempre encostada no banco.", "Joelhos na direção dos pés.", "Não trave os joelhos em cima."],
   },
   'cadeira-extensora': {
@@ -42,7 +42,7 @@ export const conteudo: Record<string, Conteudo> = {
     dicas: ["Comece numa abertura confortável.", "Costas apoiadas.", "Feche devagar, sem impulso.", "Controle a volta."],
   },
   'rosca-direta-halteres': {
-    video: 'c__3LAiXYOk',
+    video: 'Q8TqfD8E7BU',
     dicas: ["Cotovelos parados ao lado do corpo.", "Não balance o tronco.", "Punhos firmes.", "Desça até quase esticar os braços."],
   },
   'triceps-polia': {
@@ -50,35 +50,35 @@ export const conteudo: Record<string, Conteudo> = {
     dicas: ["Cotovelos colados ao corpo.", "Mova só o antebraço.", "Estenda por completo, sem tranco.", "Tronco firme."],
   },
   'peck-deck': {
-    video: 'QJT52jGuyVE',
+    video: 'FzCnfD0gOXo',
     dicas: ["Pegas na altura do peito.", "Escápulas para trás.", "Cotovelos levemente dobrados.", "Abra só até onde o ombro ficar confortável."],
   },
   'desenvolvimento-maquina': {
-    video: 'K--U1YsMHP8',
+    video: 'EuQAfhXBEvs',
     dicas: ["Ajuste o banco: pegas na altura dos ombros.", "Lombar encostada.", "Empurre sem travar os cotovelos.", "Desça com controle."],
   },
   'panturrilha-em-pe': {
-    video: 'of5Z7yj-HqY',
+    video: '824pMjvGXgc',
     dicas: ["Ponta dos pés na plataforma.", "Desça o calcanhar até alongar.", "Suba o máximo e segure um instante.", "Não quique."],
   },
   'abdominal-maquina': {
-    video: '6OLytvURnM0',
+    video: '7YxVRiATugo',
     dicas: ["Enrole o tronco, aproximando costelas e quadril.", "Não puxe com os braços.", "Solte o ar ao descer.", "Volte devagar."],
   },
   'supino-inclinado-halteres': {
-    video: 'F4Q1g2z8MWM',
+    video: 'WP1VLAt8hbM',
     dicas: ["Banco entre 30 e 45 graus.", "Escápulas para trás, pés no chão.", "Punhos retos sobre os cotovelos.", "Desça até a altura do peito."],
   },
   'remada-unilateral': {
-    video: 'E008-XIJBEk',
+    video: 'm4h4jT9patY',
     dicas: ["Apoie joelho e mão no banco.", "Coluna reta.", "Puxe o halter em direção ao quadril.", "Não gire o tronco."],
   },
   'agachamento-goblet': {
-    video: 'ge1vdJRP0UA',
+    video: 'syfDrU220FU',
     dicas: ["Segure o halter junto ao peito.", "Calcanhares no chão.", "Joelhos na direção dos pés.", "Desça até onde a coluna ficar reta."],
   },
   'stiff-halteres': {
-    video: 'cETLf4xXYCQ',
+    video: 'b5f-gnHBRvY',
     dicas: ["Joelhos levemente dobrados.", "Leve o quadril para trás.", "Halteres rente às pernas.", "Coluna reta; desça até sentir o posterior."],
   },
 }
