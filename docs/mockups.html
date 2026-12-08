@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockups · Personal Trainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#12161C;--sup:#1C222B;--linha:#2E3744;--texto:#F2F5F8;--apagado:#9AA6B5;--vermelho:#FF5A52;--azul:#4C94FF;--amarelo:#FFC531;--verde:#35D07F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090B0E;color:var(--texto);font:16px/1.4 Barlow,system-ui,sans-serif;padding:24px;display:flex;flex-wrap:wrap;gap:32px;justify-content:center;font-variant-numeric:tabular-nums}
+figure{width:360px}
+figcaption{color:var(--apagado);margin-bottom:8px;font-weight:600}
+.tela{height:740px;background:var(--fundo);border:1px solid var(--linha);border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
+.corpo{flex:1;padding:24px 20px 16px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+h1,h2,.num{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1.05}
+h1{font-size:40px}
+h2{font-size:20px}
+.sec{color:var(--apagado);font-size:14px}
+.bloco{background:var(--sup);border-radius:16px;padding:16px}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lista{list-style:none}
+.lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--linha)}
+.lista li:last-child{border:0}
+.lista b{font-weight:500}
+.compacta li{min-height:40px}
+.botao{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:16px;background:var(--texto);color:var(--fundo);font:700 24px 'Barlow Condensed',sans-serif;margin-top:auto;flex:none}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sup)}
+nav span{min-height:60px;display:grid;place-items:center;color:var(--apagado);font-size:14px;border-top:3px solid transparent}
+nav .on{color:var(--texto);border-color:var(--texto);font-weight:600}
+.barra{width:100%;display:block}
+.trilho{flex:none;height:8px;background:var(--linha);border-radius:8px;overflow:hidden}
+.trilho i{display:block;height:100%;background:var(--amarelo)}
+.passo{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;text-align:center}
+.passo button{height:72px;border:0;border-radius:16px;background:var(--sup);color:var(--texto);font:600 36px Barlow,sans-serif}
+.video{height:136px;flex:none;border-radius:16px;background:var(--sup);display:grid;place-items:center;color:var(--apagado)}
+.series{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.series span{padding:8px;border-radius:8px;border:1px solid var(--linha);text-align:center;font-size:14px;color:var(--apagado)}
+.series .feita{background:var(--sup);color:var(--texto)}
+.series .atual{border:2px solid var(--texto);color:var(--texto)}
+.cal{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px}
+.cal i{aspect-ratio:1;border-radius:4px;background:var(--linha)}
+.cal i.f{background:var(--texto)}
+.vol{display:flex;align-items:flex-end;gap:8px;height:80px}
+.vol i{flex:1;background:var(--apagado);border-radius:8px 8px 0 0}
+.vol i:last-child{background:var(--texto)}
+.pilula{display:flex;align-items:center;min-height:48px;margin:-14px 0;padding:0 16px;border-radius:16px;background:var(--linha);font-weight:600}
+.opcoes{list-style:none;display:grid;gap:8px}
+.opcoes li{display:flex;align-items:center;min-height:72px;padding:8px 16px;border-radius:16px;background:var(--sup)}
+.medalhas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:14px}
+.medalhas i{display:block;width:56px;height:56px;margin:0 auto 4px;border-radius:50%;border:8px solid var(--linha)}
+</style>
+</head>
+<body>
+
+<figure><figcaption>1. Hoje</figcaption><div class="tela">
+ <div class="corpo">
+  <div><p class="sec">Quarta, 9 de dezembro</p><h1>Treino B, pernas</h1></div>
+  <div class="bloco">
+   <div class="linha"><h2>1 de 3 treinos</h2><span class="sec">4 semanas seguidas</span></div>
+   <svg class="barra" viewBox="0 0 300 80" role="img" aria-label="Barra com 1 de 3 anilhas">
+    <rect x="0" y="36" width="300" height="8" rx="4" fill="#9AA6B5"/>
+    <rect x="86" y="26" width="10" height="28" rx="3" fill="#9AA6B5"/>
+    <rect x="204" y="26" width="10" height="28" rx="3" fill="#9AA6B5"/>
+    <g fill="#FF5A52"><rect x="66" y="6" width="18" height="68" rx="5"/><rect x="216" y="6" width="18" height="68" rx="5"/></g>
+    <g fill="none" stroke="#4A5666" stroke-width="2" stroke-dasharray="4 4"><rect x="46" y="11" width="16" height="58" rx="5"/><rect x="238" y="11" width="16" height="58" rx="5"/><rect x="27" y="17" width="15" height="46" rx="5"/><rect x="258" y="17" width="15" height="46" rx="5"/></g>
+   </svg>
+  </div>
+  <div class="linha"><b>Nível 3, Novato</b><span class="sec">340 de 500 XP</span></div>
+  <div class="trilho"><i style="width:68%"></i></div>
+  <ul class="lista compacta">
+   <li><b>Leg press</b><span class="sec">3 × 8–12</span></li>
+   <li><b>Cadeira extensora</b><span class="sec">3 × 10–15</span></li>
+   <li><b>Mesa flexora</b><span class="sec">3 × 10–15</span></li>
+   <li><b>Cadeira abdutora</b><span class="sec">2 × 12–15</span></li>
+   <li><b>Cadeira adutora</b><span class="sec">2 × 12–15</span></li>
+   <li><b>Supino na máquina</b><span class="sec">3 × 8–12</span></li>
+  </ul>
+  <div class="botao">Começar treino</div>
+ </div>
+ <nav><span class="on">Hoje</span><span>Progresso</span><span>Biblioteca</span><span>Perfil</span></nav>
+</div></figure>
+
+<figure><figcaption>2. Execução do exercício</figcaption><div class="tela">
+ <div class="corpo" style="gap:12px">
+  <div class="linha"><span class="sec">Sair</span><span class="sec">Exercício 3 de 6</span><span class="pilula">Trocar ordem</span></div>
+  <h1>Supino na máquina</h1>
+  <div class="video">▶ Vídeo da execução</div>
+  <p class="sec">Escápulas para trás. Pés firmes no chão. Não trave os cotovelos.</p>
+  <div class="series"><span class="feita">30 kg × 12</span><span class="atual">Série 2</span><span>Série 3</span></div>
+  <div class="passo"><button aria-label="Diminuir carga">−</button><div><div class="num" style="font-size:96px">32,5</div><div class="sec">kg, sugestão de hoje</div></div><button aria-label="Aumentar carga">+</button></div>
+  <div class="passo"><button aria-label="Menos repetições">−</button><div><div class="num" style="font-size:56px">10</div><div class="sec">repetições</div></div><button aria-label="Mais repetições">+</button></div>
+  <div class="bloco linha" style="margin-top:auto;padding:8px 16px"><span class="sec">Descanso</span><span class="num" style="font-size:40px">1:12</span><span class="sec">Pular</span></div>
+  <div class="botao">Registrar série</div>
+ </div>
+</div></figure>
+
+<figure><figcaption>2b. Trocar ordem</figcaption><div class="tela">
+ <div class="corpo">
+  <div><h1>Qual fazer agora?</h1><p class="sec">A mudança vale só para o treino de hoje.</p></div>
+  <ul class="opcoes">
+   <li><span><b>Mesa flexora</b><br><span class="sec">Atual. Se trocar, vira o próximo</span></span></li>
+   <li><span><b>Cadeira abdutora</b><br><span class="sec">2 × 12–15</span></span></li>
+   <li><span><b>Cadeira adutora</b><br><span class="sec">2 × 12–15</span></span></li>
+   <li><span><b>Supino na máquina</b><br><span class="sec">3 × 8–12</span></span></li>
+  </ul>
+  <p class="sec">Já feitos: leg press e cadeira extensora.</p>
+  <div class="botao">Voltar sem trocar</div>
+ </div>
+</div></figure>
+
+<figure><figcaption>3. Fim do treino</figcaption><div class="tela">
+ <div class="corpo" style="text-align:center">
+  <h1>Treino B feito</h1>
+  <p class="sec">42 min, 16 séries, 1 recorde</p>
+  <div class="bloco linha"><b>Recorde no leg press</b><span class="num" style="font-size:28px;color:var(--verde)">80 kg</span></div>
+  <div><div class="num" style="font-size:96px;color:var(--amarelo)">+120</div><p class="sec">XP neste treino</p></div>
+  <svg viewBox="0 0 160 120" width="200" style="align-self:center" role="img" aria-label="Baú fechado">
+   <path d="M16 54V40a30 30 0 0 1 30-30h68a30 30 0 0 1 30 30v14z" fill="#FFC531"/>
+   <rect x="16" y="58" width="128" height="52" rx="8" fill="#D99E0B"/>
+   <rect x="68" y="44" width="24" height="32" rx="6" fill="#12161C"/>
+  </svg>
+  <div class="botao">Abrir baú</div>
+ </div>
+</div></figure>
+
+<figure><figcaption>4. Progresso</figcaption><div class="tela">
+ <div class="corpo" style="gap:12px">
+  <h1>Progresso</h1>
+  <div class="bloco">
+   <div class="linha"><h2>Supino na máquina</h2><span class="sec">Trocar</span></div>
+   <svg class="barra" viewBox="0 0 280 100" role="img" aria-label="Carga subiu de 20 para 32,5 kg">
+    <polyline points="8,84 52,84 96,68 140,52 184,52 228,36 272,20" fill="none" stroke="#F2F5F8" stroke-width="3"/>
+    <circle cx="272" cy="20" r="5" fill="#35D07F"/>
+    <g fill="#9AA6B5" font-size="12"><text x="0" y="99">20 kg</text><text x="228" y="12">32,5 kg</text></g>
+   </svg>
+  </div>
+  <div class="bloco"><div class="linha"><h2>Volume semanal</h2><span class="sec">8,4 t</span></div><div class="vol"><i style="height:40%"></i><i style="height:52%"></i><i style="height:50%"></i><i style="height:68%"></i><i style="height:74%"></i><i style="height:92%"></i></div></div>
+  <div class="bloco"><h2 style="margin-bottom:8px">Frequência, 12 semanas</h2><div class="cal" id="cal"></div></div>
+  <div class="bloco linha"><b>Recorde no leg press</b><span class="num" style="font-size:28px">80 kg</span></div>
+ </div>
+ <nav><span>Hoje</span><span class="on">Progresso</span><span>Biblioteca</span><span>Perfil</span></nav>
+</div></figure>
+
+<figure><figcaption>5. Biblioteca</figcaption><div class="tela">
+ <div class="corpo">
+  <h1>Biblioteca</h1>
+  <div class="bloco"><p class="sec">Próximo desbloqueio em 6 dias</p><h2 style="font-size:28px">Rosca direta com halteres</h2><p class="sec">2 de 4 treinos feitos no período</p><div class="trilho" style="margin-top:8px"><i style="width:50%"></i></div></div>
+  <h2>Liberados</h2>
+  <ul class="lista">
+   <li><b>Supino na máquina</b><span class="sec">Peito</span></li>
+   <li><b>Puxada alta</b><span class="sec">Costas</span></li>
+   <li><b>Remada</b><span class="sec">Costas</span></li>
+   <li><b>Elevação lateral</b><span class="sec">Ombros</span></li>
+   <li><b>Leg press</b><span class="sec">Quadríceps</span></li>
+  </ul>
+  <h2>Bloqueados</h2>
+  <ul class="lista" style="color:var(--apagado)">
+   <li><b>Tríceps na polia</b><span class="sec">Bloqueado</span></li>
+   <li><b>Peck deck (voador)</b><span class="sec">Bloqueado</span></li>
+  </ul>
+ </div>
+ <nav><span>Hoje</span><span>Progresso</span><span class="on">Biblioteca</span><span>Perfil</span></nav>
+</div></figure>
+
+<figure><figcaption>6. Perfil</figcaption><div class="tela">
+ <div class="corpo">
+  <div><h1>Nível 3, Novato</h1><p class="sec">160 XP para o nível 4</p></div>
+  <div class="trilho"><i style="width:68%"></i></div>
+  <h2>Conquistas</h2>
+  <div class="medalhas">
+   <div><i style="border-color:var(--vermelho)"></i>1º treino</div>
+   <div><i style="border-color:var(--azul)"></i>1ª semana</div>
+   <div><i style="border-color:var(--verde)"></i>1º recorde</div>
+   <div class="sec"><i></i>30 treinos</div>
+  </div>
+  <div class="bloco linha"><span><b>Escudos de sequência</b><br><span class="sec">Protegem uma semana incompleta</span></span><span class="num" style="font-size:40px">1</span></div>
+  <div class="bloco linha"><span><b>Dores e limitações</b><br><span class="sec">Nenhuma registrada</span></span><span class="sec">Editar</span></div>
+  <div class="bloco"><b>Backup</b><p class="sec">Seus dados ficam só neste celular.</p><div class="linha" style="margin-top:12px"><span class="botao" style="flex:1;min-height:48px;font-size:20px">Exportar</span><span class="botao" style="flex:1;min-height:48px;font-size:20px;background:var(--linha);color:var(--texto)">Importar</span></div></div>
+ </div>
+ <nav><span>Hoje</span><span>Progresso</span><span>Biblioteca</span><span class="on">Perfil</span></nav>
+</div></figure>
+
+<script>
+const cal = document.getElementById('cal')
+for (let i = 0; i < 84; i++) {
+  const d = document.createElement('i')
+  if ([0, 2, 4].includes(i % 7) && i > 20 && i !== 37) d.className = 'f'
+  cal.append(d)
+}
+</script>
+</body>
+</html>

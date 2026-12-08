@@ -64,7 +64,7 @@ O app segue regras simples e previsíveis: começa com exercícios conhecidos, s
 O app tem 6 telas, pensadas para uso com uma mão durante o treino.
 
 1. **Hoje:** o treino do dia, o streak da semana e o nível.
-2. **Execução do exercício:** vídeo, dicas, carga sugerida, botões +/− grandes para carga e repetições, e cronômetro de descanso automático.
+2. **Execução do exercício:** vídeo, dicas, carga sugerida, botões +/− grandes para carga e repetições, e cronômetro de descanso automático. Se o aparelho estiver ocupado, "Trocar ordem" permite escolher qual exercício pendente fazer agora.
 3. **Fim do treino:** resumo, XP ganho e o baú.
 4. **Progresso:** gráfico de carga por exercício, volume semanal, frequência (calendário estilo GitHub) e recordes.
 5. **Biblioteca:** exercícios liberados e os próximos, que aparecem bloqueados.
