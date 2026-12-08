@@ -26,7 +26,8 @@ export function Execucao({ sessoes, sessao }: { sessoes: Sessao[]; sessao: Sessa
 }
 
 function Exercicio({ id, sessoes, sessao }: { id: string; sessoes: Sessao[]; sessao: Sessao }) {
-  const [valores, setValores] = useState(() => valoresIniciais(sessoes, sessao, id))
+  const inicial = valoresIniciais(sessoes, sessao, id)
+  const [valores, setValores] = useState(inicial)
   const [travado, setTravado] = useState(false)
   const [verVideo, setVerVideo] = useState(false)
   const p = prescricao(sessao, id)
@@ -100,7 +101,7 @@ function Exercicio({ id, sessoes, sessao }: { id: string; sessoes: Sessao[]; ses
 
       <Passo
         rotulo="Carga em kg"
-        legenda="kg, toque para digitar"
+        legenda={`kg, ${inicial.motivo}`}
         valor={valores.carga}
         passo={exercicio(id).incrementoKg}
         grande

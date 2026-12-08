@@ -1,8 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { exercicios } from './data/exercicios'
-import { db } from './db'
+import { db, liberarSeForHora } from './db'
+import { montarFicha } from './logica/ficha'
 import { Biblioteca } from './telas/Biblioteca'
+import { Novidade } from './telas/Novidade'
 import { Detalhe } from './telas/Detalhe'
 import { Execucao } from './telas/Execucao'
 import { Fim } from './telas/Fim'
@@ -12,7 +14,21 @@ import { NavInferior } from './ui/NavInferior'
 
 export function App() {
   const sessoes = useLiveQuery(() => db.sessoes.orderBy('inicio').toArray())
+  const desbloqueios = useLiveQuery(() => db.desbloqueios.orderBy('em').toArray())
   const [rota, setRota] = useState(location.hash)
+  const [reaberto, setReaberto] = useState(0)
+  const { ficha, historico } = useMemo(() => montarFicha(desbloqueios?.map((d) => d.exercicioId) ?? []), [desbloqueios])
+
+  // O app pode ficar aberto de um dia para o outro: confere de novo ao voltar para ele.
+  useEffect(() => {
+    const aoVoltar = () => !document.hidden && setReaberto((n) => n + 1)
+    document.addEventListener('visibilitychange', aoVoltar)
+    return () => document.removeEventListener('visibilitychange', aoVoltar)
+  }, [])
+
+  useEffect(() => {
+    void liberarSeForHora()
+  }, [sessoes, reaberto])
 
   useEffect(() => {
     const aoMudar = () => {
@@ -25,12 +41,14 @@ export function App() {
 
   const aberta = sessoes?.find((s) => !s.fim)
   const ultima = sessoes?.at(-1)
-  if (!sessoes) return null
+  if (!sessoes || !desbloqueios) return null
 
   const detalhe = exercicios.find((e) => rota === `#exercicio/${e.id}`)?.id
   const emTreino = aberta && (rota === '#treino' || rota === '#trocar')
   const noResumo = rota === '#fim' && ultima?.fim
   const naBiblioteca = rota === '#biblioteca' || detalhe !== undefined
+  const indiceNovo = desbloqueios.findIndex((d) => !d.visto)
+  const novidade = !emTreino && !noResumo && !naBiblioteca && indiceNovo >= 0
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col">
@@ -41,15 +59,17 @@ export function App() {
           <TrocarOrdem sessao={aberta} />
         ) : noResumo ? (
           <Fim sessao={ultima} />
+        ) : novidade ? (
+          <Novidade id={desbloqueios[indiceNovo].exercicioId} mudancas={historico[indiceNovo]} />
         ) : detalhe ? (
           <Detalhe key={detalhe} id={detalhe} />
         ) : naBiblioteca ? (
-          <Biblioteca />
+          <Biblioteca ficha={ficha} sessoes={sessoes} desbloqueios={desbloqueios} />
         ) : (
-          <Hoje sessoes={sessoes} />
+          <Hoje sessoes={sessoes} ficha={ficha} />
         )}
       </main>
-      {!emTreino && !noResumo && <NavInferior ativa={naBiblioteca ? '#biblioteca' : ''} />}
+      {!emTreino && !noResumo && !novidade && <NavInferior ativa={naBiblioteca ? '#biblioteca' : ''} />}
     </div>
   )
 }

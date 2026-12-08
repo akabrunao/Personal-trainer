@@ -23,6 +23,10 @@ export interface Exercicio {
   articulacoes: Articulacao[]
   /** Quanto sugerir a mais na carga ao completar o topo da faixa. */
   incrementoKg: number
+  /** 3: composto principal; 2: complementar; 1: o primeiro a sair quando falta tempo. */
+  prioridade: 1 | 2 | 3
+  /** Grupos que o exercício também trabalha bem. */
+  tambem?: GrupoMuscular[]
 }
 
 export interface Prescricao {

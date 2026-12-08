@@ -1,6 +1,7 @@
 import { exercicios } from '../data/exercicios'
-import { sequenciaSemanal, treinos } from '../data/ficha'
-import type { IdTreino, Prescricao } from '../data/tipos'
+import { sequenciaSemanal } from '../data/ficha'
+import type { IdTreino, Prescricao, Treino } from '../data/tipos'
+import { sugerir, type Sugestao } from './progressao'
 
 export interface SerieFeita {
   exercicioId: string
@@ -14,23 +15,26 @@ export interface Sessao {
   treinoId: IdTreino
   inicio: number
   fim?: number
+  /** Cópia da ficha no dia: ela muda a cada desbloqueio. */
+  itens: Prescricao[]
   /** Ordem dos exercícios neste treino; muda com "Trocar ordem". */
   ordem: string[]
   series: SerieFeita[]
   descanso?: { ate: number }
 }
 
-export const novaSessao = (treinoId: IdTreino, agora: number): Sessao => ({
-  treinoId,
+export const novaSessao = (treino: Treino, agora: number): Sessao => ({
+  treinoId: treino.id,
   inicio: agora,
-  ordem: treinos[treinoId].itens.map((i) => i.exercicioId),
+  itens: treino.itens.map((i) => ({ ...i })),
+  ordem: treino.itens.map((i) => i.exercicioId),
   series: [],
 })
 
 export const exercicio = (id: string) => exercicios.find((e) => e.id === id)!
 
 export const prescricao = (s: Sessao, exercicioId: string): Prescricao =>
-  treinos[s.treinoId].itens.find((i) => i.exercicioId === exercicioId)!
+  s.itens.find((i) => i.exercicioId === exercicioId)!
 
 export const seriesDe = (s: Sessao, exercicioId: string) => s.series.filter((x) => x.exercicioId === exercicioId)
 
@@ -66,9 +70,10 @@ export const desfazer = (s: Sessao): Sessao => ({ ...s, series: s.series.slice(0
 export const proximoTreino = (treinosFeitos: number): IdTreino =>
   sequenciaSemanal[treinosFeitos % sequenciaSemanal.length]
 
-/** Carga e repetições iniciais: as da última série deste exercício, se houver. */
-export function valoresIniciais(sessoes: Sessao[], s: Sessao, exercicioId: string) {
-  const anteriores = [...sessoes].filter((x) => x.id !== s.id).sort((a, b) => a.inicio - b.inicio)
-  const ultima = [...anteriores, s].flatMap((x) => seriesDe(x, exercicioId)).at(-1)
-  return { carga: ultima?.carga ?? 0, reps: ultima?.reps ?? prescricao(s, exercicioId).repsMin }
+/** Depois da 1ª série repete a anterior; antes dela, usa a sugestão de progressão. */
+export function valoresIniciais(sessoes: Sessao[], s: Sessao, exercicioId: string): Sugestao {
+  const nesta = seriesDe(s, exercicioId).at(-1)
+  if (nesta) return { carga: nesta.carga, reps: nesta.reps, motivo: 'igual à série anterior' }
+  const anteriores = sessoes.filter((x) => x.id !== s.id)
+  return sugerir(anteriores, exercicioId, exercicio(exercicioId).incrementoKg, prescricao(s, exercicioId).repsMin)
 }

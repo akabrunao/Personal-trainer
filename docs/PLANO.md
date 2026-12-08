@@ -56,6 +56,8 @@ O app segue regras simples e previsíveis: começa com exercícios conhecidos, s
 - **Ficha inicial:** de 6 a 8 exercícios que você já sabe fazer, divididos em treino A/B (Full Body, ideal para iniciante).
 - **Progressão de carga (dupla progressão):** cada exercício tem uma faixa de repetições, por exemplo de 8 a 12. Ao completar o topo da faixa em todas as séries, o app sugere +2,5 kg no treino seguinte. Após duas falhas seguidas, sugere manter ou reduzir a carga.
 - **Novo exercício a cada 2 semanas:** sai de uma lista ordenada por dificuldade e grupo muscular e só é liberado se você fez pelo menos 4 treinos no período. Aparece como evento especial ("Novo exercício desbloqueado!"), com vídeo e notas.
+- **Ficha que se equilibra:** o exercício novo entra no treino e, se passar de 45 minutos (com aquecimento), o app abre espaço nesta ordem: tira um complementar que já é feito no outro treino; reduz de 3 para 2 séries; tira o de menor prioridade cujo músculo continua treinado na semana. O novo e o anterior a ele nunca são mexidos. Quem sai continua na Biblioteca.
+- **O que conta como treino:** encerrado com pelo menos metade das séries.
 - **Restrições:** campo para registrar dores ou limitações, para que o app nunca recomende exercícios incompatíveis.
 - **Opcional (fase avançada):** análise semanal em texto gerada pela API do Claude, por exemplo apontando um exercício estagnado.
 

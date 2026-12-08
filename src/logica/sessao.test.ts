@@ -15,7 +15,7 @@ describe('dados', () => {
 })
 
 describe('sessão', () => {
-  const inicio = novaSessao('B', 0)
+  const inicio = novaSessao(treinos.B, 0)
 
   it('troca a ordem e deixa o adiado como próximo', () => {
     const s = trocar(inicio, 'supino-maquina')
@@ -49,8 +49,8 @@ describe('sessão', () => {
   })
 
   it('começa com a carga da última vez', () => {
-    const antiga = { ...repetir(novaSessao('B', 0), 1), id: 1 }
-    expect(valoresIniciais([antiga], { ...novaSessao('B', 5), id: 2 }, 'leg-press')).toEqual({ carga: 20, reps: 10 })
-    expect(valoresIniciais([], inicio, 'leg-press')).toEqual({ carga: 0, reps: 8 })
+    const antiga = { ...repetir(novaSessao(treinos.B, 0), 1), id: 1 }
+    expect(valoresIniciais([antiga], { ...novaSessao(treinos.B, 5), id: 2 }, 'leg-press')).toMatchObject({ carga: 20, reps: 10 })
+    expect(valoresIniciais([], inicio, 'leg-press')).toMatchObject({ carga: 0, reps: 8 })
   })
 })

@@ -1,23 +1,25 @@
 import { useState } from 'react'
-import { treinos } from '../data/ficha'
 import type { IdTreino } from '../data/tipos'
 import { db, encerrarSessao } from '../db'
+import { duracaoSeg, type Ficha } from '../logica/ficha'
 import { exercicio, novaSessao, proximoTreino, seriesDe, type Sessao } from '../logica/sessao'
 import { Botao, BotaoDiscreto, Titulo, faixa } from '../ui/componentes'
 import { ir } from '../ui/navegacao'
 
-export function Hoje({ sessoes }: { sessoes: Sessao[] }) {
+export function Hoje({ sessoes, ficha }: { sessoes: Sessao[]; ficha: Ficha }) {
   const aberta = sessoes.find((s) => !s.fim)
   const sugerido = proximoTreino(sessoes.filter((s) => s.fim).length)
   const [escolhido, setEscolhido] = useState<IdTreino>()
   const [iniciando, setIniciando] = useState(false)
   const id = aberta?.treinoId ?? escolhido ?? sugerido
+  // Um treino em andamento mostra a própria ordem, não a ficha atual.
+  const itens = aberta ? aberta.ordem.map((ex) => aberta.itens.find((i) => i.exercicioId === ex)!) : ficha[id].itens
   const data = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
 
   async function comecar() {
     if (!aberta) {
       setIniciando(true)
-      await db.sessoes.add(novaSessao(id, Date.now()))
+      await db.sessoes.add(novaSessao(ficha[id], Date.now()))
     }
     ir('#treino')
   }
@@ -26,7 +28,8 @@ export function Hoje({ sessoes }: { sessoes: Sessao[] }) {
     <>
       <header>
         <p className="text-sm text-apagado first-letter:uppercase">{data}</p>
-        <Titulo>{treinos[id].nome.replace(' · ', ', ')}</Titulo>
+        <Titulo>{ficha[id].nome.replace(' · ', ', ')}</Titulo>
+        <p className="text-sm text-apagado">Cerca de {Math.round(duracaoSeg(itens) / 60)} minutos, com aquecimento</p>
       </header>
 
       {!aberta && (
@@ -47,7 +50,7 @@ export function Hoje({ sessoes }: { sessoes: Sessao[] }) {
       )}
 
       <ul className="divide-y divide-linha">
-        {treinos[id].itens.map((item) => (
+        {itens.map((item) => (
           <li key={item.exercicioId} className="flex min-h-12 items-center justify-between gap-3">
             <span className="font-medium">{exercicio(item.exercicioId).nome}</span>
             <span className="text-sm whitespace-nowrap text-apagado">
