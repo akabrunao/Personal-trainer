@@ -114,7 +114,7 @@ São 8 fases, de 10 a 13 sessões com o Claude no total. O app passa a ser usado
 - [x] Definir quantos dias por semana vou treinar: 3, em A/B/A (A com ênfase em superiores, B em pernas), no lugar do Full Body A/B alternado
 - [x] Definir a duração de cada treino: 45 minutos
 
-A ficha e a lista de desbloqueio estão em `src/data/`.
+A ficha e a lista de desbloqueio estão em `src/data/`. O app segue o ciclo A, B, A pela ordem dos treinos feitos, então faltar um dia não pula o B; dá para escolher o outro na tela Hoje.
 
 ## Execução no Claude Code
 

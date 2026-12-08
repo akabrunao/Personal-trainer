@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-fundo: #12161c;
+  --color-superficie: #1c222b;
+  --color-linha: #2e3744;
+  --color-texto: #f2f5f8;
+  --color-apagado: #9aa6b5;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-titulo: 'Barlow Condensed', 'Barlow', sans-serif;
+}
+
+:root { color-scheme: dark; }
+
+body {
+  background: var(--color-fundo);
+  color: var(--color-texto);
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { touch-action: manipulation; cursor: pointer; transition: opacity 150ms, transform 150ms; }
+button:active { transform: scale(0.98); opacity: 0.85; }
+button:disabled { opacity: 0.4; cursor: default; }
+:focus-visible { outline: 2px solid var(--color-texto); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+  button:active { transform: none; }
+}
