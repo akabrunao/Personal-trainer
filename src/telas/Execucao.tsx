@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { conteudo } from '../data/conteudo'
 import { alterarSessao } from '../db'
 import {
   atual,
@@ -13,6 +14,7 @@ import {
 } from '../logica/sessao'
 import { Descanso } from '../ui/Descanso'
 import { Passo } from '../ui/Passo'
+import { Video } from '../ui/Video'
 import { Botao, BotaoDiscreto, Titulo, faixa, kg } from '../ui/componentes'
 import { ir } from '../ui/navegacao'
 
@@ -26,6 +28,7 @@ export function Execucao({ sessoes, sessao }: { sessoes: Sessao[]; sessao: Sessa
 function Exercicio({ id, sessoes, sessao }: { id: string; sessoes: Sessao[]; sessao: Sessao }) {
   const [valores, setValores] = useState(() => valoresIniciais(sessoes, sessao, id))
   const [travado, setTravado] = useState(false)
+  const [verVideo, setVerVideo] = useState(false)
   const p = prescricao(sessao, id)
   const feitas = seriesDe(sessao, id)
   const posicao = sessao.ordem.indexOf(id) + 1
@@ -46,7 +49,7 @@ function Exercicio({ id, sessoes, sessao }: { id: string; sessoes: Sessao[]; ses
   }
 
   return (
-    <>
+    <div className="flex flex-1 flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
         <button type="button" className="min-h-12 pr-4 text-apagado" onClick={() => ir('')}>
           Sair
@@ -61,10 +64,23 @@ function Exercicio({ id, sessoes, sessao }: { id: string; sessoes: Sessao[]; ses
 
       <header>
         <Titulo>{exercicio(id).nome}</Titulo>
-        <p className="text-sm text-apagado">
-          {faixa(p)} repetições
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-sm text-apagado">{faixa(p)} reps</p>
+          <div className="flex gap-2">
+            {sessao.series.length > 0 && (
+              <BotaoDiscreto className="text-sm" onClick={() => alterarSessao(sessao.id!, desfazer)}>
+                Desfazer série
+              </BotaoDiscreto>
+            )}
+            <BotaoDiscreto className="text-sm" aria-expanded={verVideo} onClick={() => setVerVideo((v) => !v)}>
+              {verVideo ? 'Fechar vídeo' : 'Ver vídeo'}
+            </BotaoDiscreto>
+          </div>
+        </div>
       </header>
+
+      {verVideo && <Video exercicioId={id} nome={exercicio(id).nome} />}
+      <p className="text-sm">{conteudo[id].dicas.join(' ')}</p>
 
       <ol className="grid auto-cols-fr grid-flow-col gap-2 text-center text-sm">
         {Array.from({ length: p.series }, (_, i) => {
@@ -99,21 +115,12 @@ function Exercicio({ id, sessoes, sessao }: { id: string; sessoes: Sessao[]; ses
         aoMudar={(reps) => setValores((v) => ({ ...v, reps }))}
       />
 
-      <div className="mt-auto flex flex-col gap-2">
-        {sessao.series.length > 0 && (
-          <button
-            type="button"
-            className="min-h-12 text-sm text-apagado underline"
-            onClick={() => alterarSessao(sessao.id!, desfazer)}
-          >
-            Desfazer última série
-          </button>
-        )}
+      <div className="sticky bottom-0 -mb-4 mt-auto flex flex-col gap-2 bg-fundo pt-2 pb-4">
         {sessao.descanso && <Descanso ate={sessao.descanso.ate} sessaoId={sessao.id!} />}
         <Botao onClick={registrarSerie} disabled={travado || valores.reps < 1}>
           Registrar série
         </Botao>
       </div>
-    </>
+    </div>
   )
 }

@@ -30,7 +30,7 @@ export function Passo({ rotulo, legenda, valor, passo, grande, inteiro, aoMudar 
         <input
           aria-label={rotulo}
           inputMode={inteiro ? 'numeric' : 'decimal'}
-          className={`w-full bg-transparent text-center font-titulo leading-none font-bold ${grande ? 'text-8xl' : 'text-6xl'}`}
+          className={`w-full bg-transparent text-center font-titulo leading-none font-bold ${grande ? 'text-7xl' : 'text-5xl'}`}
           value={digitando ?? kg(valor)}
           onFocus={(e) => e.target.select()}
           onChange={(e) => {

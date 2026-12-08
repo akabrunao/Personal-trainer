@@ -1,8 +1,8 @@
 import type { ButtonHTMLAttributes } from 'react'
 
-export const Botao = ({ className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement>) => (
+export const Botao = ({ className = '', type = 'button', ...props }: ButtonHTMLAttributes<HTMLButtonElement>) => (
   <button
-    type="button"
+    type={type}
     className={`min-h-16 w-full shrink-0 rounded-2xl bg-texto font-titulo text-2xl font-bold text-fundo ${className}`}
     {...props}
   />

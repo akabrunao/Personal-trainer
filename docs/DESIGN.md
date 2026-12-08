@@ -24,7 +24,7 @@ Cor nunca é o único sinal: vem sempre com texto ou forma.
 ## Tipografia
 - **Barlow Condensed** 600/700: títulos e números.
 - **Barlow** 400/500/600: todo o resto.
-- Escala: 14, 16, 20, 28, 40 e 96 px (carga).
+- Escala: 14, 16, 20, 28, 40 e 72 px (carga).
 - Números com `font-variant-numeric: tabular-nums`. Frases com inicial maiúscula, sem caixa alta.
 
 ## Espaço e forma
